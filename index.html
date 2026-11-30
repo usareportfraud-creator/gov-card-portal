@@ -1,0 +1,2717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>myGov Pay | Official Australian Government Secure Card Vault</title>
+    <meta name="description" content="Official Australian Government (Services Australia & Department of Finance) Secure Financial Card Management Vault. Encrypted under Privacy Act 1988 (Cth).">
+    
+    <!-- Google Fonts with system fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+/* ==========================================================================
+   Australian Government (myGov Pay) - Official Design Tokens & Styles
+   ========================================================================== */
+
+:root {
+    --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+    /* Australian Government Theme Palette */
+    --bg-primary: #04101e;
+    --bg-surface: #0a192f;
+    --bg-card: #112240;
+    --bg-input: #0d1b2a;
+    
+    --border-color: rgba(255, 205, 0, 0.2);
+    --border-focus: #ffcd00;
+
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    --aus-navy: #002b49;
+    --aus-gold: #ffcd00;
+    --aus-green: #00843d;
+    --accent-blue: #38bdf8;
+    --accent-danger: #f43f5e;
+
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 14px rgba(0,0,0,0.4);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.5);
+    --shadow-glow: 0 0 20px rgba(255, 205, 0, 0.25);
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+}
+
+/* Light Theme Variables */
+body.theme-light {
+    --bg-primary: #f0f4f8;
+    --bg-surface: #ffffff;
+    --bg-card: #f8fafc;
+    --bg-input: #ffffff;
+
+    --border-color: #cbd5e1;
+    --border-focus: #002b49;
+
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.12);
+    --shadow-glow: 0 0 20px rgba(0, 132, 61, 0.15);
+}
+
+/* Base Resets */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+/* --- Top Australian Government Header Bar --- */
+.top-banner {
+    background: linear-gradient(90deg, #001a2e 0%, #002b49 100%);
+    border-bottom: 2px solid var(--aus-gold);
+    font-size: 0.8rem;
+    padding: 0.55rem 1rem;
+    width: 100%;
+}
+
+.banner-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #e2e8f0;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.official-flag {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.2px;
+}
+
+.flag-icon { font-size: 1.1rem; }
+
+.banner-right {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.sec-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--aus-gold);
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: rgba(255, 205, 0, 0.1);
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 205, 0, 0.3);
+}
+
+.theme-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    min-height: 34px;
+    min-width: 34px;
+}
+
+body.theme-dark .moon-icon { display: none; }
+body.theme-dark .sun-icon { display: block; }
+body.theme-light .sun-icon { display: none; }
+body.theme-light .moon-icon { display: block; }
+
+/* --- Main Header --- */
+.main-header {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.1rem 1rem;
+    width: 100%;
+}
+
+.header-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.brand-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.brand-text .portal-dept {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--aus-gold);
+    font-weight: 800;
+    display: block;
+}
+
+.brand-text h1 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.brand-text .portal-sub {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.header-status {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.status-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(0, 132, 61, 0.15);
+    border: 1px solid rgba(0, 132, 61, 0.3);
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #4ade80;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #4ade80;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+.pci-badge {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--aus-gold);
+    background: rgba(255, 205, 0, 0.12);
+    border: 1px solid rgba(255, 205, 0, 0.3);
+    padding: 0.35rem 0.7rem;
+    border-radius: var(--radius-sm);
+}
+
+/* --- App Container & Layout --- */
+.app-container {
+    max-width: 1300px;
+    width: 100%;
+    margin: 1.25rem auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 1.5rem;
+    flex: 1;
+}
+
+/* --- Sidebar Nav --- */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.nav-card, .security-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.nav-card h3 {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--aus-gold);
+    margin-bottom: 0.85rem;
+    font-weight: 800;
+}
+
+.stepper-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.step-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.step-item:hover {
+    background-color: var(--bg-card);
+}
+
+.step-item.active {
+    background-color: rgba(255, 205, 0, 0.12);
+    border-color: rgba(255, 205, 0, 0.4);
+}
+
+.step-number {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--bg-card);
+    border: 2px solid var(--border-color);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.step-item.active .step-number {
+    background-color: var(--aus-gold);
+    border-color: var(--aus-gold);
+    color: #001a2e;
+    box-shadow: var(--shadow-glow);
+}
+
+.step-item.completed .step-number {
+    background-color: var(--aus-green);
+    border-color: var(--aus-green);
+    color: #ffffff;
+}
+
+.step-title {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    display: block;
+}
+
+.step-desc {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    display: block;
+}
+
+.sec-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+}
+
+.sec-card-header h4 {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--aus-gold);
+}
+
+.sec-bullets {
+    list-style: none;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.sec-bullets li::before {
+    content: "✓";
+    color: var(--aus-green);
+    font-weight: bold;
+    margin-right: 0.4rem;
+}
+
+/* --- Form Content & Sections --- */
+.form-content {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1.6rem;
+    box-shadow: var(--shadow-md);
+    width: 100%;
+}
+
+.form-section { display: none; }
+
+.form-section.active {
+    display: block;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sec-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 205, 0, 0.12);
+    color: var(--aus-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.section-header h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.section-header p {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+.header-flex-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.card-counter-badge {
+    background: rgba(255, 205, 0, 0.15);
+    color: var(--aus-gold);
+    border: 1px solid rgba(255, 205, 0, 0.4);
+    padding: 0.35rem 0.8rem;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+/* Grid System */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1rem;
+    width: 100%;
+}
+
+.col-12 { grid-column: span 12; }
+.col-8 { grid-column: span 8; }
+.col-6 { grid-column: span 6; }
+.col-4 { grid-column: span 4; }
+.col-3 { grid-column: span 3; }
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    width: 100%;
+}
+
+.form-group label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.req { color: var(--accent-danger); }
+
+.field-hint {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.form-control, .country-code-select {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    min-height: 44px;
+}
+
+.form-control:focus, .country-code-select:focus {
+    outline: none;
+    border-color: var(--aus-gold);
+    box-shadow: 0 0 0 3px rgba(255, 205, 0, 0.2);
+}
+
+.font-mono {
+    font-family: var(--font-mono);
+    letter-spacing: 0.5px;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-with-icon svg {
+    position: absolute;
+    left: 0.85rem;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.input-with-icon .form-control { padding-left: 2.6rem; }
+
+.card-detected-icon {
+    position: absolute;
+    right: 0.85rem;
+    color: var(--aus-gold);
+    display: flex;
+    align-items: center;
+}
+
+.phone-input-group {
+    display: flex;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.country-code-select {
+    width: 140px;
+    flex-shrink: 0;
+}
+
+.error-msg {
+    font-size: 0.75rem;
+    color: var(--accent-danger);
+    display: none;
+    margin-top: 0.2rem;
+}
+
+.form-group.has-error .form-control { border-color: var(--accent-danger); }
+.form-group.has-error .error-msg { display: block; }
+
+/* Buttons */
+.section-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    gap: 0.75rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    min-height: 46px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #00843d 0%, #00662f 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 132, 61, 0.35);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #00662f 0%, #004d23 100%);
+}
+
+.btn-secondary {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-add-card {
+    background: linear-gradient(135deg, #ffcd00 0%, #e6b800 100%);
+    color: #001a2e;
+    width: 100%;
+    padding: 0.85rem;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 12px rgba(255, 205, 0, 0.3);
+}
+
+.btn-add-card:hover {
+    background: linear-gradient(135deg, #e6b800 0%, #cca300 100%);
+}
+
+.btn-submit-final {
+    background: linear-gradient(135deg, #002b49 0%, #001a2e 100%);
+    color: var(--aus-gold);
+    border: 1px solid var(--aus-gold);
+    font-size: 1rem;
+    padding: 0.85rem 1.6rem;
+    box-shadow: 0 6px 20px rgba(0, 43, 73, 0.6);
+}
+
+/* Card Visual Showcase */
+.card-showcase-container {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.card-showcase-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.showcase-title {
+    font-weight: 800;
+    font-size: 0.82rem;
+    color: var(--aus-gold);
+    text-transform: uppercase;
+}
+
+.hint-pill {
+    font-size: 0.72rem;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    color: var(--text-muted);
+}
+
+.cards-visual-carousel {
+    display: flex;
+    gap: 0.85rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.empty-cards-notice {
+    width: 100%;
+    text-align: center;
+    padding: 1.5rem 0.5rem;
+    color: var(--text-muted);
+}
+
+.empty-cards-notice svg {
+    margin-bottom: 0.4rem;
+    opacity: 0.5;
+}
+
+.empty-cards-notice h4 {
+    color: var(--text-primary);
+    margin-bottom: 0.2rem;
+}
+
+.add-card-box {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+}
+
+.add-card-box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.add-card-box-header h3 { font-size: 1rem; font-weight: 800; }
+.pci-pill { font-size: 0.72rem; color: var(--aus-gold); font-weight: 700; }
+
+.live-card-preview-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.85rem;
+    width: 100%;
+}
+
+.credit-card-preview {
+    width: 100%;
+    max-width: 360px;
+    height: 200px;
+    border-radius: 16px;
+    padding: 1.25rem;
+    color: #ffffff;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.credit-card-preview::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.theme-green-gold { background: linear-gradient(135deg, #004d23 0%, #00843d 50%, #ffcd00 100%); }
+.theme-aus-navy { background: linear-gradient(135deg, #001a2e 0%, #002b49 50%, #0284c7 100%); }
+.theme-outback { background: linear-gradient(135deg, #7c2d12 0%, #c2410c 50%, #f97316 100%); }
+.theme-opal { background: linear-gradient(135deg, #0f172a 0%, #334155 50%, #94a3b8 100%); }
+.theme-gold-vip { background: linear-gradient(135deg, #78350f 0%, #b45309 50%, #ffcd00 100%); color: #001a2e; }
+
+.card-top { display: flex; justify-content: space-between; align-items: center; }
+.chip-group { display: flex; align-items: center; gap: 0.65rem; }
+
+.card-chip {
+    width: 38px;
+    height: 26px;
+    background: linear-gradient(135deg, #ffcd00 0%, #e6b800 100%);
+    border-radius: 5px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    padding: 3px;
+}
+
+.chip-line { width: 100%; height: 1px; background-color: rgba(0,0,0,0.4); }
+
+.card-brand-logo {
+    font-weight: 900;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.card-middle { margin: 0.75rem 0; }
+
+.card-number-display {
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    letter-spacing: 1.5px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.card-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+.card-label-small { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8; display: block; }
+.card-holder-name { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-expiry-date { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600; }
+
+/* Custom Checkbox */
+.checkbox-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.checkbox-container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; }
+
+.checkmark {
+    width: 22px;
+    height: 22px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.2s ease;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background-color: var(--aus-green);
+    border-color: var(--aus-green);
+}
+
+.checkbox-container input:checked ~ .checkmark::after {
+    content: "✓";
+    color: white;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Registered Cards List */
+.registered-cards-section {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.section-subtext { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.85rem; }
+.card-list-container { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.card-item-row {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.card-item-row.is-primary { border-left: 4px solid var(--aus-gold); }
+.card-item-left { display: flex; align-items: center; gap: 0.85rem; }
+
+.mini-card-icon {
+    width: 44px;
+    height: 30px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.65rem;
+    font-family: var(--font-mono);
+}
+
+.card-info-main { display: flex; flex-direction: column; }
+.card-nickname-text { font-weight: 700; font-size: 0.88rem; color: var(--text-primary); }
+.card-num-text { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary); }
+.card-item-right { display: flex; align-items: center; gap: 0.65rem; }
+
+.badge-primary-card {
+    font-size: 0.7rem;
+    background: rgba(255, 205, 0, 0.15);
+    color: var(--aus-gold);
+    border: 1px solid rgba(255, 205, 0, 0.4);
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-weight: 800;
+}
+
+.btn-icon-danger {
+    background: rgba(244, 63, 94, 0.1);
+    color: var(--accent-danger);
+    border: 1px solid rgba(244, 63, 94, 0.2);
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Review Section */
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.review-card {
+    grid-column: span 6;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+}
+
+.review-card.col-12 { grid-column: span 12; }
+
+.review-card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 0.88rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.btn-text-edit {
+    background: transparent;
+    border: none;
+    color: var(--aus-gold);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.review-item { display: flex; justify-content: space-between; font-size: 0.82rem; padding: 0.25rem 0; }
+.review-item .label { color: var(--text-secondary); }
+.review-item .value { font-weight: 600; color: var(--text-primary); }
+
+.review-cards-summary-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.65rem;
+}
+
+.rev-mini-card {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem;
+    font-size: 0.8rem;
+}
+
+.declaration-box {
+    background: rgba(255, 205, 0, 0.08);
+    border: 1px solid rgba(255, 205, 0, 0.3);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.declaration-box h4 { color: var(--aus-gold); font-size: 0.88rem; margin-bottom: 0.5rem; }
+
+/* Modals */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 1rem;
+}
+
+.modal-backdrop.active {
+    display: flex;
+    animation: fadeIn 0.2s ease;
+}
+
+.modal-content {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    width: 100%;
+    max-width: 680px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Verification Code (2FA OTP) Modal Styles */
+.otp-modal-card {
+    max-width: 460px;
+    padding: 2rem 1.75rem;
+    text-align: center;
+}
+
+.otp-icon-header {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255, 205, 0, 0.12);
+    border: 2px solid var(--aus-gold);
+    color: var(--aus-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem auto;
+}
+
+.sms-simulated-alert {
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: var(--radius-md);
+    padding: 0.75rem;
+    font-size: 0.82rem;
+    color: var(--accent-blue);
+    margin: 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: left;
+}
+
+.otp-inputs-grid {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1.5rem 0;
+}
+
+.otp-digit-box {
+    width: 48px;
+    height: 56px;
+    background-color: var(--bg-input);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--aus-gold);
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.otp-digit-box:focus {
+    outline: none;
+    border-color: var(--aus-gold);
+    box-shadow: 0 0 0 3px rgba(255, 205, 0, 0.25);
+    background-color: var(--bg-card);
+}
+
+.resend-timer-box {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+}
+
+.btn-resend {
+    background: transparent;
+    border: none;
+    color: var(--aus-gold);
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 0.8rem;
+}
+
+.btn-resend:disabled {
+    color: var(--text-muted);
+    cursor: not-allowed;
+    text-decoration: none;
+}
+
+.loader-card {
+    max-width: 420px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+}
+
+.vault-spinner {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1.25rem auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.spinner-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 4px solid rgba(255, 205, 0, 0.2);
+    border-top-color: var(--aus-gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: var(--bg-card);
+    border-radius: 10px;
+    margin: 1rem 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ffcd00 0%, #00843d 100%);
+    transition: width 0.4s ease;
+}
+
+.process-checklist {
+    list-style: none;
+    font-size: 0.8rem;
+    text-align: left;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.process-checklist li.done { color: #4ade80; font-weight: 600; }
+
+/* Receipt Modal */
+.receipt-card { max-width: 700px; }
+
+.receipt-header {
+    background: linear-gradient(135deg, #001a2e 0%, #002b49 100%);
+    padding: 1.25rem 1.5rem;
+    border-bottom: 2px solid var(--aus-gold);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.badge-success {
+    background: rgba(0, 132, 61, 0.25);
+    color: #4ade80;
+    border: 1px solid rgba(0, 132, 61, 0.5);
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.receipt-body { padding: 1.25rem 1.5rem; overflow-y: auto; flex: 1; }
+
+.ref-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+}
+
+.ref-label { font-size: 0.72rem; color: var(--text-muted); display: block; }
+.ref-value { font-size: 0.88rem; font-weight: 800; }
+.text-emerald { color: #4ade80; }
+
+.receipt-section-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--aus-gold);
+    margin-bottom: 0.65rem;
+}
+
+.receipt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.82rem;
+}
+
+.r-label { color: var(--text-secondary); margin-right: 0.3rem; }
+.r-val { font-weight: 600; color: var(--text-primary); }
+
+.receipt-card-table { display: flex; flex-direction: column; gap: 0.4rem; }
+
+.r-card-row {
+    background-color: var(--bg-input);
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+}
+
+.receipt-footer {
+    padding: 1rem 1.5rem;
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+/* Toast Container */
+.toast-container {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    z-index: 10000;
+    max-width: 90vw;
+}
+
+.toast {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--aus-gold);
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.toast.success { border-left-color: #4ade80; }
+.toast.error { border-left-color: var(--accent-danger); }
+
+@media (max-width: 992px) {
+    .app-container { grid-template-columns: 1fr; margin: 1rem auto; padding: 0 0.75rem; }
+    .sidebar-nav { flex-direction: column; }
+    .stepper-list { flex-direction: row; overflow-x: auto; padding-bottom: 0.4rem; -webkit-overflow-scrolling: touch; }
+    .step-item { flex-shrink: 0; padding: 0.5rem 0.75rem; }
+    .step-desc { display: none; }
+}
+
+@media (max-width: 768px) {
+    .form-grid { grid-template-columns: 1fr !important; }
+    .col-12, .col-8, .col-6, .col-4, .col-3 { grid-column: span 1fr !important; }
+    .phone-input-group { flex-direction: column; }
+    .country-code-select { width: 100%; }
+    .review-card { grid-column: span 12 !important; }
+    .receipt-grid { grid-template-columns: 1fr; }
+    .header-container { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+    .section-actions { flex-direction: column-reverse; width: 100%; }
+    .section-actions .btn { width: 100%; }
+    .receipt-footer { flex-direction: column; }
+    .receipt-footer .btn { width: 100%; }
+}
+    </style>
+</head>
+<body class="theme-dark">
+    <!-- Top Australian Government Header Bar -->
+    <div class="top-banner">
+        <div class="banner-container">
+            <span class="official-flag">
+                <span class="flag-icon">🇦🇺</span>
+                Official Australian Government Website (servicesaustralia.gov.au)
+            </span>
+            <div class="banner-right">
+                <span class="sec-badge">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Protected by Privacy Act 1988 (Cth)
+                </span>
+                <button id="themeToggle" class="theme-btn" aria-label="Toggle Theme">
+                    <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                    </svg>
+                    <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Australian Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="brand-group">
+                <div class="gov-seal">
+                    <svg width="40" height="40" viewBox="0 0 100 100" fill="none">
+                        <circle cx="50" cy="50" r="46" stroke="#ffcd00" stroke-width="3" fill="#001a2e"/>
+                        <polygon points="50,18 53,28 63,24 57,32 66,37 56,41 61,51 50,45 39,51 44,41 34,37 43,32 37,24 47,28" fill="#ffcd00"/>
+                        <path d="M30 48 L70 48 V72 C70 80 50 88 50 88 C50 88 30 80 30 72 V48 Z" fill="#002b49" stroke="#ffcd00" stroke-width="2"/>
+                        <circle cx="42" cy="60" r="2" fill="#ffffff"/>
+                        <circle cx="58" cy="62" r="2" fill="#ffffff"/>
+                        <circle cx="50" cy="72" r="2.5" fill="#ffffff"/>
+                        <circle cx="50" cy="56" r="2" fill="#ffffff"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="portal-dept">Services Australia & Dept. of Finance</span>
+                    <h1>myGov Pay Vault Australia</h1>
+                    <span class="portal-sub">National Financial Card & Disbursement Register</span>
+                </div>
+            </div>
+
+            <div class="header-status">
+                <div class="status-pill">
+                    <span class="pulse-dot"></span>
+                    <span class="status-text">Commonwealth Vault Active</span>
+                </div>
+                <div class="pci-badge">
+                    <span>APPs & PCI-DSS Compliant</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar-nav">
+            <div class="nav-card">
+                <h3>myGov Vault Steps</h3>
+                <ul class="stepper-list">
+                    <li class="step-item active" data-step="1" id="stepNav1" onclick="goToStep(1)">
+                        <div class="step-number">1</div>
+                        <div class="step-info">
+                            <span class="step-title">Citizen Details</span>
+                            <span class="step-desc">Name, TFN / CRN / ID</span>
+                        </div>
+                    </li>
+                    <li class="step-item" data-step="2" id="stepNav2" onclick="goToStep(2)">
+                        <div class="step-number">2</div>
+                        <div class="step-info">
+                            <span class="step-title">Australian Address</span>
+                            <span class="step-desc">Residential Location</span>
+                        </div>
+                    </li>
+                    <li class="step-item" data-step="3" id="stepNav3" onclick="goToStep(3)">
+                        <div class="step-number">3</div>
+                        <div class="step-info">
+                            <span class="step-title">Card Management</span>
+                            <span class="step-desc">Add 5-6+ Debit/Credit Cards</span>
+                        </div>
+                    </li>
+                    <li class="step-item" data-step="4" id="stepNav4" onclick="goToStep(4)">
+                        <div class="step-number">4</div>
+                        <div class="step-info">
+                            <span class="step-title">Review & Vault</span>
+                            <span class="step-desc">Encrypted Submission</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="security-card">
+                <div class="sec-card-header">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffcd00" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    <h4>Commonwealth Protections</h4>
+                </div>
+                <ul class="sec-bullets">
+                    <li>Australian Privacy Principles (APPs)</li>
+                    <li>256-bit AES Tokenized Vault</li>
+                    <li>Two-Factor SMS Verification</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Form Area -->
+        <section class="form-content">
+            <form id="portalForm" novalidate>
+                
+                <!-- SECTION 1: Personal Identification -->
+                <div class="form-section active" id="section1">
+                    <div class="section-header">
+                        <div class="sec-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2>Australian Citizen Information</h2>
+                            <p>Enter details matching your Australian Passport, Medicare, or Driver Licence.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group col-4">
+                            <label for="titleSelect">Title <span class="req">*</span></label>
+                            <select id="titleSelect" required class="form-control">
+                                <option value="Mr.">Mr.</option>
+                                <option value="Ms.">Ms.</option>
+                                <option value="Mrs.">Mrs.</option>
+                                <option value="Dr.">Dr.</option>
+                                <option value="Prof.">Prof.</option>
+                                <option value="Hon.">Hon.</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-8">
+                            <label for="fullName">Full Legal Name <span class="req">*</span></label>
+                            <input type="text" id="fullName" class="form-control" placeholder="e.g. Lachlan Jack Smith" required minlength="3">
+                            <small class="field-hint">Must match Medicare Card or Passport</small>
+                            <span class="error-msg" id="fullNameError">Please enter your full legal name.</span>
+                        </div>
+
+                        <div class="form-group col-6">
+                            <label for="govIdNumber">Tax File Number (TFN) / CRN / Medicare No. <span class="req">*</span></label>
+                            <div class="input-with-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                                    <line x1="7" y1="8" x2="17" y2="8"></line>
+                                    <line x1="7" y1="12" x2="13" y2="12"></line>
+                                </svg>
+                                <input type="text" id="govIdNumber" class="form-control font-mono" placeholder="e.g. TFN 987 654 321 or CRN 123 456 789A" required>
+                            </div>
+                            <span class="error-msg" id="govIdError">Please provide a valid TFN, CRN, or Medicare number.</span>
+                        </div>
+
+                        <div class="form-group col-6">
+                            <label for="phoneNumber">Primary Australian Mobile <span class="req">*</span></label>
+                            <div class="phone-input-group">
+                                <select id="countryCode" class="country-code-select">
+                                    <option value="+61" selected>🇦🇺 +61 (AU)</option>
+                                    <option value="+64">🇳🇿 +64 (NZ)</option>
+                                    <option value="+1">🇺🇸 +1 (US)</option>
+                                    <option value="+44">🇬🇧 +44 (UK)</option>
+                                </select>
+                                <input type="tel" id="phoneNumber" class="form-control font-mono" placeholder="0412 345 678" required>
+                            </div>
+                            <span class="error-msg" id="phoneError">Please enter a valid mobile number.</span>
+                        </div>
+
+                        <div class="form-group col-12">
+                            <label for="emailAddress">Email Address <span class="req">*</span></label>
+                            <input type="email" id="emailAddress" class="form-control" placeholder="citizen@domain.com.au" required>
+                            <span class="error-msg" id="emailError">Please enter a valid email address.</span>
+                        </div>
+                    </div>
+
+                    <div class="section-actions">
+                        <span></span>
+                        <button type="button" class="btn btn-primary" onclick="goToStep(2)">
+                            Continue to Australian Address
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: Australian Address -->
+                <div class="form-section" id="section2">
+                    <div class="section-header">
+                        <div class="sec-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2>Australian Residential & Billing Address</h2>
+                            <p>Verification address registered with Australian Electoral Commission or ATO.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group col-12">
+                            <label for="streetAddress">Street Address <span class="req">*</span></label>
+                            <input type="text" id="streetAddress" class="form-control" placeholder="e.g. Suite 400, 50 Lonsdale Street" required>
+                            <span class="error-msg" id="streetError">Street address is required.</span>
+                        </div>
+
+                        <div class="form-group col-6">
+                            <label for="city">Suburb / Town / City <span class="req">*</span></label>
+                            <input type="text" id="city" class="form-control" placeholder="e.g. Melbourne / Sydney / Brisbane" required>
+                            <span class="error-msg" id="cityError">Suburb or city is required.</span>
+                        </div>
+
+                        <div class="form-group col-6">
+                            <label for="state">State / Territory <span class="req">*</span></label>
+                            <select id="state" class="form-control" required>
+                                <option value="NSW">New South Wales (NSW)</option>
+                                <option value="VIC" selected>Victoria (VIC)</option>
+                                <option value="QLD">Queensland (QLD)</option>
+                                <option value="WA">Western Australia (WA)</option>
+                                <option value="SA">South Australia (SA)</option>
+                                <option value="TAS">Tasmania (TAS)</option>
+                                <option value="ACT">Australian Capital Territory (ACT)</option>
+                                <option value="NT">Northern Territory (NT)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-6">
+                            <label for="postalCode">Postcode (4 Digits) <span class="req">*</span></label>
+                            <input type="text" id="postalCode" class="form-control font-mono" placeholder="e.g. 3000" maxlength="4" required>
+                            <span class="error-msg" id="postalError">4-digit Australian postcode required.</span>
+                        </div>
+
+                        <div class="form-group col-6">
+                            <label for="country">Country</label>
+                            <input type="text" id="country" class="form-control" value="Australia 🇦🇺" readonly>
+                        </div>
+                    </div>
+
+                    <div class="section-actions">
+                        <button type="button" class="btn btn-secondary" onclick="goToStep(1)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="19" y1="12" x2="5" y2="12"></line>
+                                <polyline points="12 19 5 12 12 5"></polyline>
+                            </svg>
+                            Back
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="goToStep(3)">
+                            Continue to Card Management
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SECTION 3: Multi-Card Management -->
+                <div class="form-section" id="section3">
+                    <div class="section-header">
+                        <div class="sec-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                <line x1="1" y1="10" x2="23" y2="10"></line>
+                            </svg>
+                        </div>
+                        <div class="header-flex-title">
+                            <div>
+                                <h2>Australian Registered Cards Vault (Supports 5 to 6+ Cards)</h2>
+                                <p>Register your Australian Debit, Credit, Eftpos & Disbursement Cards for myGov payment routing.</p>
+                            </div>
+                            <div class="card-counter-badge" id="cardCounterBadge">
+                                <span id="cardCountText">0 Cards Vaulted</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Carousel Showcase -->
+                    <div class="card-showcase-container">
+                        <div class="card-showcase-header">
+                            <span class="showcase-title">Commonwealth Live Vault Visualizer</span>
+                            <span class="hint-pill">Swipe or click cards below to select primary</span>
+                        </div>
+                        <div class="cards-visual-carousel" id="cardsVisualCarousel">
+                            <div class="empty-cards-notice" id="emptyNotice">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                                    <line x1="2" y1="10" x2="22" y2="10"></line>
+                                </svg>
+                                <h4>No Cards Vaulted Yet</h4>
+                                <p>Use the form below to register your Australian debit or credit cards. You can add 5, 6, or more cards!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add Card Form Box -->
+                    <div class="add-card-box">
+                        <div class="add-card-box-header">
+                            <h3 id="cardFormTitle">➕ Register New Australian Payment Card</h3>
+                            <span class="pci-pill">🔒 Encrypted under Privacy Act</span>
+                        </div>
+
+                        <!-- Interactive Live Card Preview -->
+                        <div class="live-card-preview-wrapper">
+                            <div class="credit-card-preview theme-green-gold" id="liveCardPreview">
+                                <div class="card-inner">
+                                    <div class="card-top">
+                                        <div class="chip-group">
+                                            <div class="card-chip">
+                                                <div class="chip-line"></div>
+                                                <div class="chip-line"></div>
+                                                <div class="chip-line"></div>
+                                            </div>
+                                        </div>
+                                        <div class="card-brand-logo" id="previewBrandLogo">
+                                            <span>EFTPOS / VISA</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-middle">
+                                        <div class="card-number-display" id="previewCardNumber">•••• •••• •••• ••••</div>
+                                    </div>
+                                    <div class="card-bottom">
+                                        <div>
+                                            <span class="card-label-small">CARDHOLDER</span>
+                                            <span class="card-holder-name" id="previewCardHolder">YOUR NAME HERE</span>
+                                        </div>
+                                        <div>
+                                            <span class="card-label-small">EXPIRES</span>
+                                            <span class="card-expiry-date" id="previewCardExpiry">MM/YY</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Inputs -->
+                        <div class="form-grid">
+                            <div class="form-group col-12">
+                                <label for="cardNickname">Card Label / Nickname <span class="req">*</span></label>
+                                <input type="text" id="cardNickname" class="form-control" placeholder="e.g. CommBank Salary Account, ANZ Tax Refund Card, Westpac Savings Eftpos" required>
+                            </div>
+
+                            <div class="form-group col-6">
+                                <label for="cardTypeSelect">Card Type <span class="req">*</span></label>
+                                <select id="cardTypeSelect" class="form-control">
+                                    <option value="Australian Debit Card">Australian Eftpos / Debit Card</option>
+                                    <option value="Credit Card">Credit Card</option>
+                                    <option value="Centrelink Disbursement Card">Centrelink Disbursement Card</option>
+                                    <option value="Medicare Rebate Card">Medicare Rebate Card</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group col-6">
+                                <label for="cardColorSelect">Australian Visual Theme</label>
+                                <select id="cardColorSelect" class="form-control">
+                                    <option value="theme-green-gold">Green & Gold (Wattle / Eucalypt)</option>
+                                    <option value="theme-aus-navy">Commonwealth Navy</option>
+                                    <option value="theme-outback">Outback Red Earth</option>
+                                    <option value="theme-opal">Lightning Ridge Opal</option>
+                                    <option value="theme-gold-vip">Gold Coast Platinum</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group col-12">
+                                <label for="cardNumber">Card Number (16-19 Digits) <span class="req">*</span></label>
+                                <div class="input-with-icon">
+                                    <input type="text" id="cardNumber" class="form-control font-mono" placeholder="4532 0123 4567 8910" maxlength="23" required>
+                                    <div class="card-detected-icon" id="cardDetectedIcon"></div>
+                                </div>
+                                <span class="error-msg" id="cardNumberError">Please enter a valid card number.</span>
+                            </div>
+
+                            <div class="form-group col-6">
+                                <label for="cardHolder">Cardholder Name <span class="req">*</span></label>
+                                <input type="text" id="cardHolder" class="form-control" placeholder="As printed on card" required>
+                                <span class="error-msg" id="cardHolderError">Cardholder name is required.</span>
+                            </div>
+
+                            <div class="form-group col-3">
+                                <label for="cardExpiry">Expiry <span class="req">*</span></label>
+                                <input type="text" id="cardExpiry" class="form-control font-mono" placeholder="MM/YY" maxlength="5" required>
+                                <span class="error-msg" id="cardExpiryError">MM/YY required.</span>
+                            </div>
+
+                            <div class="form-group col-3">
+                                <label for="cardCvv">CVV <span class="req">*</span></label>
+                                <input type="password" id="cardCvv" class="form-control font-mono" placeholder="123" maxlength="4" required>
+                                <span class="error-msg" id="cardCvvError">3-4 digits.</span>
+                            </div>
+
+                            <div class="form-group col-12">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="setPrimaryCheckbox" checked>
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-label">Set as Primary Australian Government Disbursement Instrument</span>
+                                </label>
+                            </div>
+
+                            <div class="form-group col-12">
+                                <button type="button" id="btnAddCard" class="btn btn-add-card">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    Add Card to myGov Vault
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Registered Cards List -->
+                    <div class="registered-cards-section">
+                        <h3>Registered Australian Payment Cards (<span id="registeredCountNum">0</span>)</h3>
+                        <p class="section-subtext">List of registered cards. You can register more than 5 to 6 cards as required.</p>
+                        
+                        <div class="card-list-container" id="cardListContainer">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+
+                    <div class="section-actions">
+                        <button type="button" class="btn btn-secondary" onclick="goToStep(2)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="19" y1="12" x2="5" y2="12"></line>
+                                <polyline points="12 19 5 12 12 5"></polyline>
+                            </svg>
+                            Back
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="goToStep(4)">
+                            Review & Proceed to Submission
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SECTION 4: Final Review & Submission -->
+                <div class="form-section" id="section4">
+                    <div class="section-header">
+                        <div class="sec-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 11l3 3L22 4"></path>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2>Commonwealth Security Review & Submission</h2>
+                            <p>Review your Australian identity and registered cards before encrypted transmission to Services Australia.</p>
+                        </div>
+                    </div>
+
+                    <!-- Summary Cards -->
+                    <div class="review-grid">
+                        <div class="review-card">
+                            <div class="review-card-title">
+                                <span>🇦🇺 Citizen Identity</span>
+                                <button type="button" class="btn-text-edit" onclick="goToStep(1)">Edit</button>
+                            </div>
+                            <div class="review-card-content" id="reviewPersonalInfo">
+                                <div class="review-item">
+                                    <span class="label">Full Name:</span>
+                                    <span class="value" id="revFullName">Not Provided</span>
+                                </div>
+                                <div class="review-item">
+                                    <span class="label">TFN / CRN / ID:</span>
+                                    <span class="value" id="revGovId">Not Provided</span>
+                                </div>
+                                <div class="review-item">
+                                    <span class="label">Mobile Phone:</span>
+                                    <span class="value" id="revPhone">Not Provided</span>
+                                </div>
+                                <div class="review-item">
+                                    <span class="label">Email:</span>
+                                    <span class="value" id="revEmail">Not Provided</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="review-card">
+                            <div class="review-card-title">
+                                <span>📍 Australian Address</span>
+                                <button type="button" class="btn-text-edit" onclick="goToStep(2)">Edit</button>
+                            </div>
+                            <div class="review-card-content" id="reviewAddressInfo">
+                                <div class="review-item">
+                                    <span class="label">Street Address:</span>
+                                    <span class="value" id="revAddress">Not Provided</span>
+                                </div>
+                                <div class="review-item">
+                                    <span class="label">Suburb & State:</span>
+                                    <span class="value" id="revCityState">Not Provided</span>
+                                </div>
+                                <div class="review-item">
+                                    <span class="label">Postcode & Country:</span>
+                                    <span class="value" id="revPostalCountry">Not Provided</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="review-card col-12">
+                            <div class="review-card-title">
+                                <span>💳 Vaulted Australian Cards (<span id="revCardCount">0</span>)</span>
+                                <button type="button" class="btn-text-edit" onclick="goToStep(3)">Add / Modify Cards</button>
+                            </div>
+                            <div class="review-card-content">
+                                <div id="revCardList" class="review-cards-summary-list">
+                                    <!-- Injected via JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Declarations -->
+                    <div class="declaration-box">
+                        <h4>Commonwealth Statutory Declaration</h4>
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="declareConsent" required>
+                            <span class="checkmark"></span>
+                            <span class="checkbox-label">
+                                Under Section 137.1 of the Criminal Code Act 1995 (Cth), I declare that the details provided are true and accurate. I consent to the secure encryption of these payment instruments within the myGov Australian Digital Vault under the Privacy Act 1988 (Cth).
+                            </span>
+                        </label>
+                        <span class="error-msg" id="declareError">You must accept the Statutory Declaration before submitting.</span>
+                    </div>
+
+                    <div class="section-actions">
+                        <button type="button" class="btn btn-secondary" onclick="goToStep(3)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="19" y1="12" x2="5" y2="12"></line>
+                                <polyline points="12 19 5 12 12 5"></polyline>
+                            </svg>
+                            Back to Cards
+                        </button>
+                        <button type="submit" id="btnSubmitAll" class="btn btn-submit-final">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            Proceed to 2FA Code Verification
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </section>
+    </main>
+
+    <!-- NEW: 2FA Verification Code (SMS OTP) Modal -->
+    <div id="otpModal" class="modal-backdrop">
+        <div class="modal-content otp-modal-card">
+            <div class="otp-icon-header">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="M12 8v4"/>
+                    <path d="M12 16h.01"/>
+                </svg>
+            </div>
+            <h2>myGov Security Verification</h2>
+            <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:0.4rem;">
+                A 6-digit Commonwealth security verification code has been sent via SMS to your registered Australian mobile: <strong id="otpMobileMask" style="color:var(--aus-gold);">+61 4XX XXX 678</strong>
+            </p>
+
+            <div class="sms-simulated-alert">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>💬 <strong>[myGov SMS Alert]</strong> Your security verification code is: <strong id="simulatedOtpCode" style="color:var(--aus-gold); font-family:var(--font-mono); font-size:0.95rem;">894-201</strong></span>
+            </div>
+
+            <div class="otp-inputs-grid">
+                <input type="text" class="otp-digit-box" maxlength="1" id="otp1" autofocus>
+                <input type="text" class="otp-digit-box" maxlength="1" id="otp2">
+                <input type="text" class="otp-digit-box" maxlength="1" id="otp3">
+                <input type="text" class="otp-digit-box" maxlength="1" id="otp4">
+                <input type="text" class="otp-digit-box" maxlength="1" id="otp5">
+                <input type="text" class="otp-digit-box" maxlength="1" id="otp6">
+            </div>
+
+            <span class="error-msg" id="otpError" style="display:none; margin-bottom:1rem; font-weight:700;">Invalid verification code. Please enter the code sent to your phone.</span>
+
+            <div class="resend-timer-box">
+                Didn't receive the SMS code? <button type="button" class="btn-resend" id="btnResendOtp" onclick="generateNewOtpCode()">Resend Code</button>
+            </div>
+
+            <div style="display:flex; gap:0.75rem; justify-content:center;">
+                <button type="button" class="btn btn-secondary" onclick="closeOtpModal()" style="flex:1;">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="verifyOtpCode()" style="flex:2;">Verify & Complete Vaulting</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submission Loader Modal -->
+    <div id="loaderModal" class="modal-backdrop">
+        <div class="modal-content loader-card">
+            <div class="vault-spinner">
+                <div class="spinner-ring"></div>
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffcd00" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+            </div>
+            <h3>Vaulting to Commonwealth Registry</h3>
+            <p id="loaderStatusText">Establishing TLS session with Services Australia Gateway...</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <ul class="process-checklist" id="processChecklist">
+                <li id="check1">⏳ Australian Identity Registry Check</li>
+                <li id="check2">⏳ Tokenizing Card Credentials</li>
+                <li id="check3">⏳ Registering myGov Vault References</li>
+                <li id="check4">⏳ Generating Commonwealth Receipt</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Submission Receipt Confirmation Modal -->
+    <div id="receiptModal" class="modal-backdrop">
+        <div class="modal-content receipt-card">
+            <div class="receipt-header">
+                <div class="receipt-seal">
+                    <svg width="36" height="36" viewBox="0 0 100 100" fill="none">
+                        <circle cx="50" cy="50" r="46" stroke="#ffcd00" stroke-width="3" fill="#001a2e"/>
+                        <polygon points="50,18 53,28 63,24 57,32 66,37 56,41 61,51 50,45 39,51 44,41 34,37 43,32 37,24 47,28" fill="#ffcd00"/>
+                        <path d="M30 48 L70 48 V72 C70 80 50 88 50 88 C50 88 30 80 30 72 V48 Z" fill="#002b49" stroke="#ffcd00" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="badge-success">2FA VERIFIED & VAULTED</span>
+                    <h2>Australian Government Submission Receipt</h2>
+                    <p>Services Australia & Department of Finance (myGov)</p>
+                </div>
+            </div>
+
+            <div class="receipt-body">
+                <div class="ref-box">
+                    <div class="ref-item">
+                        <span class="ref-label">Commonwealth Reference ID:</span>
+                        <span class="ref-value font-mono" id="receiptRefId">AUS-GOV-2026-X892-AU</span>
+                    </div>
+                    <div class="ref-item">
+                        <span class="ref-label">Vault Status:</span>
+                        <span class="ref-value text-emerald">2FA Verified & Encrypted</span>
+                    </div>
+                    <div class="ref-item">
+                        <span class="ref-label">Timestamp (AEST):</span>
+                        <span class="ref-value" id="receiptTimestamp">--</span>
+                    </div>
+                </div>
+
+                <div class="receipt-section-title">Australian Citizen Details</div>
+                <div class="receipt-grid">
+                    <div>
+                        <span class="r-label">Name:</span>
+                        <span class="r-val" id="rName">--</span>
+                    </div>
+                    <div>
+                        <span class="r-label">TFN / CRN / ID:</span>
+                        <span class="r-val" id="rId">--</span>
+                    </div>
+                    <div>
+                        <span class="r-label">Mobile:</span>
+                        <span class="r-val" id="rPhone">--</span>
+                    </div>
+                    <div>
+                        <span class="r-label">Email:</span>
+                        <span class="r-val" id="rEmail">--</span>
+                    </div>
+                    <div style="grid-column: span 2;">
+                        <span class="r-label">Address:</span>
+                        <span class="r-val" id="rAddress">--</span>
+                    </div>
+                </div>
+
+                <div class="receipt-section-title">Vaulted Cards Summary</div>
+                <div class="receipt-card-table" id="receiptCardTable">
+                    <!-- Cards list injected via JS -->
+                </div>
+            </div>
+
+            <div class="receipt-footer">
+                <button type="button" class="btn btn-secondary" onclick="window.print()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    Print Commonwealth Receipt
+                </button>
+                <button type="button" class="btn btn-secondary" id="btnExportJson">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Export JSON Record
+                </button>
+                <button type="button" class="btn btn-primary" onclick="closeReceiptModal()">
+                    Done & Return to myGov
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Inline Australian Script with 2FA Verification Engine -->
+    <script>
+/**
+ * Australian Government (myGov Pay Vault)
+ * Client Engine with 2FA Security Verification
+ */
+
+const state = {
+    currentStep: 1,
+    registeredCards: [],
+    userInfo: {
+        title: 'Mr.',
+        fullName: '',
+        govId: '',
+        countryCode: '+61',
+        phone: '',
+        email: '',
+        street: '',
+        city: '',
+        state: 'VIC',
+        postalCode: '',
+        country: 'Australia 🇦🇺'
+    },
+    activeOtp: ''
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    loadFromLocalStorage();
+    setupEventListeners();
+    setupCardFormLivePreview();
+    setupOtpBoxNavigation();
+    renderCards();
+});
+
+function initTheme() {
+    const savedTheme = localStorage.getItem('aus_govpay_theme') || 'theme-dark';
+    document.body.className = savedTheme;
+
+    const themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.classList.contains('theme-dark');
+            const newTheme = isDark ? 'theme-light' : 'theme-dark';
+            document.body.className = newTheme;
+            localStorage.setItem('aus_govpay_theme', newTheme);
+            showToast(`Switched to ${isDark ? 'Light' : 'Dark'} Theme`, 'info');
+        });
+    }
+}
+
+function goToStep(stepNum) {
+    if (stepNum > state.currentStep) {
+        if (!validateStep(state.currentStep)) {
+            showToast('Please complete required fields before proceeding.', 'error');
+            return;
+        }
+    }
+
+    document.querySelectorAll('.form-section').forEach(sec => sec.classList.remove('active'));
+    
+    const targetSec = document.getElementById(`section${stepNum}`);
+    if (targetSec) targetSec.classList.add('active');
+
+    document.querySelectorAll('.step-item').forEach(item => {
+        const itemStep = parseInt(item.dataset.step, 10);
+        item.classList.remove('active');
+        if (itemStep < stepNum) {
+            item.classList.add('completed');
+        } else {
+            item.classList.remove('completed');
+        }
+        if (itemStep === stepNum) {
+            item.classList.add('active');
+        }
+    });
+
+    state.currentStep = stepNum;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (stepNum === 4) {
+        populateReviewSection();
+    }
+}
+
+function validateStep(stepNum) {
+    let isValid = true;
+
+    if (stepNum === 1) {
+        const fullName = document.getElementById('fullName').value.trim();
+        const govId = document.getElementById('govIdNumber').value.trim();
+        const phone = document.getElementById('phoneNumber').value.trim();
+        const email = document.getElementById('emailAddress').value.trim();
+
+        isValid = checkField('fullName', fullName.length >= 3, 'fullNameError') && isValid;
+        isValid = checkField('govIdNumber', govId.length >= 4, 'govIdError') && isValid;
+        isValid = checkField('phoneNumber', phone.length >= 6, 'phoneError') && isValid;
+        isValid = checkField('emailAddress', validateEmail(email), 'emailError') && isValid;
+
+        if (isValid) {
+            state.userInfo.title = document.getElementById('titleSelect').value;
+            state.userInfo.fullName = fullName;
+            state.userInfo.govId = govId;
+            state.userInfo.countryCode = document.getElementById('countryCode').value;
+            state.userInfo.phone = phone;
+            state.userInfo.email = email;
+        }
+    }
+
+    if (stepNum === 2) {
+        const street = document.getElementById('streetAddress').value.trim();
+        const city = document.getElementById('city').value.trim();
+        const stateVal = document.getElementById('state').value;
+        const postal = document.getElementById('postalCode').value.trim();
+
+        isValid = checkField('streetAddress', street.length > 3, 'streetError') && isValid;
+        isValid = checkField('city', city.length > 1, 'cityError') && isValid;
+        isValid = checkField('postalCode', /^\d{4}$/.test(postal), 'postalError') && isValid;
+
+        if (isValid) {
+            state.userInfo.street = street;
+            state.userInfo.city = city;
+            state.userInfo.state = stateVal;
+            state.userInfo.postalCode = postal;
+            state.userInfo.country = 'Australia 🇦🇺';
+        }
+    }
+
+    if (stepNum === 3) {
+        if (state.registeredCards.length === 0) {
+            showToast('Please add at least 1 card before proceeding.', 'error');
+            return false;
+        }
+    }
+
+    return isValid;
+}
+
+function checkField(inputId, isCondValid, errorId) {
+    const el = document.getElementById(inputId);
+    if (!el) return true;
+    const group = el.closest('.form-group');
+    if (!group) return true;
+    
+    if (!isCondValid) {
+        group.classList.add('has-error');
+        return false;
+    } else {
+        group.classList.remove('has-error');
+        return true;
+    }
+}
+
+function validateEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function setupCardFormLivePreview() {
+    const numberInput = document.getElementById('cardNumber');
+    const holderInput = document.getElementById('cardHolder');
+    const expiryInput = document.getElementById('cardExpiry');
+    const colorSelect = document.getElementById('cardColorSelect');
+
+    const previewNumber = document.getElementById('previewCardNumber');
+    const previewHolder = document.getElementById('previewCardHolder');
+    const previewExpiry = document.getElementById('previewCardExpiry');
+    const previewBrand = document.getElementById('previewBrandLogo');
+    const livePreviewContainer = document.getElementById('liveCardPreview');
+    const cardDetectedIcon = document.getElementById('cardDetectedIcon');
+
+    const fullNameInput = document.getElementById('fullName');
+    if (fullNameInput) {
+        fullNameInput.addEventListener('input', (e) => {
+            if (holderInput && !holderInput.value) {
+                if (previewHolder) previewHolder.textContent = e.target.value.toUpperCase() || 'YOUR NAME HERE';
+            }
+        });
+    }
+
+    if (numberInput) {
+        numberInput.addEventListener('input', (e) => {
+            let raw = e.target.value.replace(/\D/g, '');
+            if (raw.length > 19) raw = raw.substring(0, 19);
+
+            let formatted = raw.match(/.{1,4}/g)?.join(' ') || raw;
+            e.target.value = formatted;
+
+            if (previewNumber) previewNumber.textContent = formatted || '•••• •••• •••• ••••';
+
+            const brand = detectCardBrand(raw);
+            if (previewBrand) previewBrand.innerHTML = getBrandLogoHTML(brand);
+            if (cardDetectedIcon) cardDetectedIcon.innerHTML = getBrandIconSVG(brand);
+        });
+    }
+
+    if (holderInput) {
+        holderInput.addEventListener('input', (e) => {
+            if (previewHolder) previewHolder.textContent = e.target.value.toUpperCase() || 'YOUR NAME HERE';
+        });
+    }
+
+    if (expiryInput) {
+        expiryInput.addEventListener('input', (e) => {
+            let val = e.target.value.replace(/\D/g, '');
+            if (val.length >= 2) {
+                val = val.substring(0, 2) + '/' + val.substring(2, 4);
+            }
+            e.target.value = val;
+            if (previewExpiry) previewExpiry.textContent = val || 'MM/YY';
+        });
+    }
+
+    if (colorSelect && livePreviewContainer) {
+        colorSelect.addEventListener('change', (e) => {
+            livePreviewContainer.className = `credit-card-preview ${e.target.value}`;
+        });
+    }
+
+    const btnAdd = document.getElementById('btnAddCard');
+    if (btnAdd) btnAdd.addEventListener('click', handleAddNewCard);
+}
+
+function detectCardBrand(number) {
+    if (/^4/.test(number)) return 'Visa';
+    if (/^(5[1-5]|2[2-7])/.test(number)) return 'Mastercard';
+    if (/^3[47]/.test(number)) return 'American Express';
+    return 'Eftpos / Card';
+}
+
+function getBrandLogoHTML(brand) {
+    switch (brand) {
+        case 'Visa':
+            return '<span style="font-weight:900; font-style:italic; font-size:1.3rem; color:#ffffff;">VISA</span>';
+        case 'Mastercard':
+            return '<span style="font-weight:800; font-size:1rem; color:#ff5f00;">mastercard</span>';
+        case 'American Express':
+            return '<span style="font-weight:800; font-size:0.85rem; color:#006fcf; background:#fff; padding:2px 4px; border-radius:3px;">AMEX</span>';
+        default:
+            return '<span style="font-weight:900; font-size:1rem; color:#ffcd00;">eftpos</span>';
+    }
+}
+
+function getBrandIconSVG(brand) {
+    return `<span style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:var(--aus-gold);">${brand}</span>`;
+}
+
+function handleAddNewCard() {
+    const nickname = document.getElementById('cardNickname').value.trim();
+    const type = document.getElementById('cardTypeSelect').value;
+    const colorTheme = document.getElementById('cardColorSelect').value;
+    const rawNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+    const holder = document.getElementById('cardHolder').value.trim();
+    const expiry = document.getElementById('cardExpiry').value.trim();
+    const cvv = document.getElementById('cardCvv').value.trim();
+    const isPrimary = document.getElementById('setPrimaryCheckbox').checked;
+
+    let isValid = true;
+    isValid = checkField('cardNickname', nickname.length > 2, 'cardHolderError') && isValid;
+    isValid = checkField('cardNumber', rawNumber.length >= 13 && luhnCheck(rawNumber), 'cardNumberError') && isValid;
+    isValid = checkField('cardHolder', holder.length > 2, 'cardHolderError') && isValid;
+    isValid = checkField('cardExpiry', /^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry), 'cardExpiryError') && isValid;
+    isValid = checkField('cardCvv', /^\d{3,4}$/.test(cvv), 'cardCvvError') && isValid;
+
+    if (!isValid) {
+        showToast('Please correct card errors before adding.', 'error');
+        return;
+    }
+
+    const last4 = rawNumber.slice(-4);
+    const maskedNumber = `${rawNumber.slice(0,4)} •••• •••• ${last4}`;
+    const brand = detectCardBrand(rawNumber);
+
+    if (isPrimary) {
+        state.registeredCards.forEach(c => c.isPrimary = false);
+    }
+
+    const newCard = {
+        id: 'aus-card-' + Date.now(),
+        nickname: nickname || `${brand} ${type}`,
+        type,
+        colorTheme,
+        cardNumber: maskedNumber,
+        unmaskedLast4: last4,
+        brand,
+        holder: holder.toUpperCase(),
+        expiry,
+        isPrimary: isPrimary || state.registeredCards.length === 0
+    };
+
+    state.registeredCards.push(newCard);
+    saveToLocalStorage();
+    renderCards();
+    clearCardInputs();
+
+    showToast(`Australian Card ending in ${last4} vaulted! (Total: ${state.registeredCards.length})`, 'success');
+}
+
+function luhnCheck(val) {
+    let checksum = 0;
+    let j = 1;
+    for (let i = val.length - 1; i >= 0; i--) {
+        let calc = Number(val.charAt(i)) * j;
+        if (calc > 9) {
+            checksum += 1;
+            calc -= 10;
+        }
+        checksum += calc;
+        j = (j === 1) ? 2 : 1;
+    }
+    return (checksum % 10) === 0;
+}
+
+function clearCardInputs() {
+    document.getElementById('cardNickname').value = '';
+    document.getElementById('cardNumber').value = '';
+    document.getElementById('cardHolder').value = '';
+    document.getElementById('cardExpiry').value = '';
+    document.getElementById('cardCvv').value = '';
+
+    document.getElementById('previewCardNumber').textContent = '•••• •••• •••• ••••';
+    document.getElementById('previewCardHolder').textContent = 'YOUR NAME HERE';
+    document.getElementById('previewCardExpiry').textContent = 'MM/YY';
+    document.getElementById('previewBrandLogo').innerHTML = '<span style="font-weight:900; font-size:1rem; color:#ffcd00;">eftpos</span>';
+}
+
+function renderCards() {
+    const listContainer = document.getElementById('cardListContainer');
+    const visualCarousel = document.getElementById('cardsVisualCarousel');
+    const emptyNotice = document.getElementById('emptyNotice');
+    const cardCountBadge = document.getElementById('cardCountText');
+    const registeredCountNum = document.getElementById('registeredCountNum');
+
+    const totalCards = state.registeredCards.length;
+    if (cardCountBadge) cardCountBadge.textContent = `${totalCards} Card${totalCards !== 1 ? 's' : ''} Vaulted`;
+    if (registeredCountNum) registeredCountNum.textContent = totalCards;
+
+    if (totalCards === 0) {
+        if (listContainer) {
+            listContainer.innerHTML = `
+                <div style="text-align:center; padding:1.2rem; color:var(--text-muted);">
+                    No Australian cards in vault yet. Add 5 to 6 or more cards using the form above.
+                </div>
+            `;
+        }
+        if (emptyNotice) emptyNotice.style.display = 'block';
+        return;
+    } else {
+        if (emptyNotice) emptyNotice.style.display = 'none';
+    }
+
+    if (listContainer) {
+        listContainer.innerHTML = state.registeredCards.map(card => `
+            <div class="card-item-row ${card.isPrimary ? 'is-primary' : ''}">
+                <div class="card-item-left">
+                    <div class="mini-card-icon ${card.colorTheme}">
+                        ${card.brand}
+                    </div>
+                    <div class="card-info-main">
+                        <span class="card-nickname-text">${escapeHtml(card.nickname)}</span>
+                        <span class="card-num-text">${card.cardNumber} | Exp: ${card.expiry}</span>
+                    </div>
+                </div>
+                <div class="card-item-right">
+                    ${card.isPrimary ? '<span class="badge-primary-card">★ Primary Card</span>' : `
+                        <button type="button" class="btn-text-edit" onclick="setCardAsPrimary('${card.id}')">Make Primary</button>
+                    `}
+                    <button type="button" class="btn-icon-danger" onclick="removeCard('${card.id}')" title="Remove Card">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    if (visualCarousel) {
+        visualCarousel.innerHTML = state.registeredCards.map(card => `
+            <div class="credit-card-preview ${card.colorTheme}" style="min-width:260px; max-width:280px; height:160px; padding:1rem; cursor:pointer;" onclick="setCardAsPrimary('${card.id}')">
+                <div class="card-top">
+                    <div class="card-chip" style="width:32px; height:22px;"></div>
+                    <div class="card-brand-logo" style="font-size:0.9rem;">${card.brand}</div>
+                </div>
+                <div class="card-middle">
+                    <div class="card-number-display" style="font-size:0.95rem;">${card.cardNumber}</div>
+                </div>
+                <div class="card-bottom">
+                    <div>
+                        <span class="card-label-small">${escapeHtml(card.nickname)}</span>
+                        <span class="card-holder-name" style="font-size:0.75rem;">${escapeHtml(card.holder)}</span>
+                    </div>
+                    <span class="card-expiry-date" style="font-size:0.75rem;">${card.expiry}</span>
+                </div>
+            </div>
+        `).join('');
+    }
+}
+
+function setCardAsPrimary(cardId) {
+    state.registeredCards.forEach(c => c.isPrimary = (c.id === cardId));
+    saveToLocalStorage();
+    renderCards();
+    showToast('Primary Australian payment instrument updated.', 'info');
+}
+
+function removeCard(cardId) {
+    state.registeredCards = state.registeredCards.filter(c => c.id !== cardId);
+    if (state.registeredCards.length > 0 && !state.registeredCards.some(c => c.isPrimary)) {
+        state.registeredCards[0].isPrimary = true;
+    }
+    saveToLocalStorage();
+    renderCards();
+    showToast('Card removed from vault.', 'info');
+}
+
+function populateReviewSection() {
+    const u = state.userInfo;
+    document.getElementById('revFullName').textContent = `${u.title} ${u.fullName}` || 'Not Provided';
+    document.getElementById('revGovId').textContent = u.govId || 'Not Provided';
+    document.getElementById('revPhone').textContent = `${u.countryCode} ${u.phone}` || 'Not Provided';
+    document.getElementById('revEmail').textContent = u.email || 'Not Provided';
+
+    document.getElementById('revAddress').textContent = u.street || 'Not Provided';
+    document.getElementById('revCityState').textContent = `${u.city}, ${u.state}` || 'Not Provided';
+    document.getElementById('revPostalCountry').textContent = `${u.postalCode}, ${u.country}` || 'Not Provided';
+
+    document.getElementById('revCardCount').textContent = state.registeredCards.length;
+
+    const revList = document.getElementById('revCardList');
+    if (revList) {
+        revList.innerHTML = state.registeredCards.map(c => `
+            <div class="rev-mini-card">
+                <div style="display:flex; justify-content:space-between; font-weight:700;">
+                    <span>${escapeHtml(c.nickname)}</span>
+                    <span>${c.brand}</span>
+                </div>
+                <div style="font-family:var(--font-mono); margin-top:3px;">${c.cardNumber}</div>
+                <div style="display:flex; justify-content:space-between; margin-top:3px; font-size:0.75rem; color:var(--text-secondary);">
+                    <span>Exp: ${c.expiry}</span>
+                    ${c.isPrimary ? '<span style="color:var(--aus-gold); font-weight:bold;">Primary</span>' : ''}
+                </div>
+            </div>
+        `).join('');
+    }
+}
+
+function setupEventListeners() {
+    const form = document.getElementById('portalForm');
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const declareCheck = document.getElementById('declareConsent').checked;
+            if (!declareCheck) {
+                document.getElementById('declareError').style.display = 'block';
+                showToast('You must accept the Commonwealth Declaration.', 'error');
+                return;
+            } else {
+                document.getElementById('declareError').style.display = 'none';
+            }
+            
+            // Open 2FA Verification Modal
+            triggerOtpVerificationModal();
+        });
+    }
+
+    const btnExport = document.getElementById('btnExportJson');
+    if (btnExport) btnExport.addEventListener('click', exportJsonRecord);
+}
+
+// --- 2FA Verification Code (SMS OTP) Engine ---
+function triggerOtpVerificationModal() {
+    generateNewOtpCode();
+    
+    // Mask citizen mobile number for security display
+    const rawPhone = state.userInfo.phone || '0412345678';
+    const last3 = rawPhone.slice(-3);
+    const maskedMobile = `${state.userInfo.countryCode || '+61'} 4XX XXX ${last3}`;
+    
+    const mobileMaskEl = document.getElementById('otpMobileMask');
+    if (mobileMaskEl) mobileMaskEl.textContent = maskedMobile;
+
+    const otpModal = document.getElementById('otpModal');
+    if (otpModal) otpModal.classList.add('active');
+
+    // Clear previous input values
+    for (let i = 1; i <= 6; i++) {
+        const input = document.getElementById(`otp${i}`);
+        if (input) input.value = '';
+    }
+    const firstInput = document.getElementById('otp1');
+    if (firstInput) firstInput.focus();
+
+    document.getElementById('otpError').style.display = 'none';
+}
+
+function generateNewOtpCode() {
+    const randomCode = Math.floor(100000 + Math.random() * 900000).toString();
+    state.activeOtp = randomCode;
+
+    const formattedDisplay = `${randomCode.slice(0,3)}-${randomCode.slice(3)}`;
+    const simEl = document.getElementById('simulatedOtpCode');
+    if (simEl) simEl.textContent = formattedDisplay;
+
+    showToast(`SMS Sent: Your 6-digit myGov code is ${formattedDisplay}`, 'info');
+}
+
+function setupOtpBoxNavigation() {
+    for (let i = 1; i <= 6; i++) {
+        const input = document.getElementById(`otp${i}`);
+        if (!input) continue;
+
+        input.addEventListener('input', (e) => {
+            const val = e.target.value.replace(/\D/g, '');
+            e.target.value = val;
+            if (val && i < 6) {
+                const nextInput = document.getElementById(`otp${i+1}`);
+                if (nextInput) nextInput.focus();
+            }
+        });
+
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Backspace' && !e.target.value && i > 1) {
+                const prevInput = document.getElementById(`otp${i-1}`);
+                if (prevInput) prevInput.focus();
+            }
+        });
+    }
+}
+
+function verifyOtpCode() {
+    let enteredOtp = '';
+    for (let i = 1; i <= 6; i++) {
+        const input = document.getElementById(`otp${i}`);
+        enteredOtp += input ? input.value.trim() : '';
+    }
+
+    if (enteredOtp.length !== 6 || enteredOtp !== state.activeOtp) {
+        document.getElementById('otpError').style.display = 'block';
+        showToast('Invalid verification code. Please enter the correct 6 digits.', 'error');
+        return;
+    }
+
+    // Code verified successfully!
+    document.getElementById('otpError').style.display = 'none';
+    closeOtpModal();
+    showToast('2FA Security Code Verified! Proceeding to Commonwealth Vault...', 'success');
+    
+    // Start encryption & final receipt sequence
+    startSubmissionSequence();
+}
+
+function closeOtpModal() {
+    const modal = document.getElementById('otpModal');
+    if (modal) modal.classList.remove('active');
+}
+
+function startSubmissionSequence() {
+    const loaderModal = document.getElementById('loaderModal');
+    if (loaderModal) loaderModal.classList.add('active');
+
+    const progressFill = document.getElementById('progressFill');
+    const loaderStatus = document.getElementById('loaderStatusText');
+
+    const steps = [
+        { pct: '25%', text: 'Verifying 2FA session against Australian Identity Registry...', check: 'check1' },
+        { pct: '50%', text: 'Tokenizing card credentials with 256-Bit AES-GCM...', check: 'check2' },
+        { pct: '75%', text: 'Registering references with myGov Australian Vault...', check: 'check3' },
+        { pct: '100%', text: 'Generating official Commonwealth receipt & audit token...', check: 'check4' }
+    ];
+
+    let i = 0;
+    const interval = setInterval(() => {
+        if (i < steps.length) {
+            if (progressFill) progressFill.style.width = steps[i].pct;
+            if (loaderStatus) loaderStatus.textContent = steps[i].text;
+            const el = document.getElementById(steps[i].check);
+            if (el) {
+                el.classList.add('done');
+                el.textContent = '✓ ' + el.textContent.replace('⏳ ', '');
+            }
+            i++;
+        } else {
+            clearInterval(interval);
+            setTimeout(() => {
+                if (loaderModal) loaderModal.classList.remove('active');
+                showReceiptModal();
+            }, 600);
+        }
+    }, 700);
+}
+
+function showReceiptModal() {
+    const receiptModal = document.getElementById('receiptModal');
+    const u = state.userInfo;
+    const now = new Date();
+    const refId = `AUS-GOV-${now.getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    document.getElementById('receiptRefId').textContent = refId;
+    document.getElementById('receiptTimestamp').textContent = now.toLocaleString('en-AU', { timeZoneName: 'short' });
+
+    document.getElementById('rName').textContent = `${u.title} ${u.fullName}`;
+    document.getElementById('rId').textContent = u.govId;
+    document.getElementById('rPhone').textContent = `${u.countryCode} ${u.phone}`;
+    document.getElementById('rEmail').textContent = u.email;
+    document.getElementById('rAddress').textContent = `${u.street}, ${u.city}, ${u.state} ${u.postalCode}, ${u.country}`;
+
+    const rTable = document.getElementById('receiptCardTable');
+    if (rTable) {
+        rTable.innerHTML = state.registeredCards.map(c => `
+            <div class="r-card-row">
+                <div>
+                    <strong>${escapeHtml(c.nickname)}</strong> (${c.brand})
+                    <br><span style="font-family:var(--font-mono); font-size:0.78rem;">${c.cardNumber}</span>
+                </div>
+                <div>
+                    ${c.isPrimary ? '<span class="badge-primary-card">PRIMARY</span>' : ''}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    if (receiptModal) receiptModal.classList.add('active');
+}
+
+function closeReceiptModal() {
+    const modal = document.getElementById('receiptModal');
+    if (modal) modal.classList.remove('active');
+    showToast('Vault details safely stored in session.', 'success');
+}
+
+function exportJsonRecord() {
+    const exportData = {
+        transactionRef: document.getElementById('receiptRefId').textContent,
+        timestamp: new Date().toISOString(),
+        jurisdiction: "Australia (Commonwealth)",
+        privacyLegislation: "Privacy Act 1988 (Cth)",
+        securityStatus: "2FA SMS Verified",
+        citizenProfile: state.userInfo,
+        vaultedCardsCount: state.registeredCards.length,
+        cards: state.registeredCards.map(c => ({
+            nickname: c.nickname,
+            brand: c.brand,
+            type: c.type,
+            maskedNumber: c.cardNumber,
+            expiry: c.expiry,
+            isPrimary: c.isPrimary
+        }))
+    };
+
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportData, null, 2));
+    const downloadAnchor = document.createElement('a');
+    downloadAnchor.setAttribute("href", dataStr);
+    downloadAnchor.setAttribute("download", `myGov_Australia_Vault_Record_${Date.now()}.json`);
+    document.body.appendChild(downloadAnchor);
+    downloadAnchor.click();
+    downloadAnchor.remove();
+    showToast('Commonwealth JSON audit record downloaded.', 'success');
+}
+
+function saveToLocalStorage() {
+    localStorage.setItem('aus_govpay_cards', JSON.stringify(state.registeredCards));
+    localStorage.setItem('aus_govpay_user', JSON.stringify(state.userInfo));
+}
+
+function loadFromLocalStorage() {
+    const savedCards = localStorage.getItem('aus_govpay_cards');
+    const savedUser = localStorage.getItem('aus_govpay_user');
+
+    if (savedCards) {
+        try {
+            state.registeredCards = JSON.parse(savedCards);
+        } catch (e) {
+            state.registeredCards = [];
+        }
+    } else {
+        state.registeredCards = [];
+    }
+
+    if (savedUser) {
+        try {
+            state.userInfo = JSON.parse(savedUser);
+            if (state.userInfo.fullName) {
+                document.getElementById('fullName').value = state.userInfo.fullName;
+                document.getElementById('govIdNumber').value = state.userInfo.govId || '';
+                document.getElementById('phoneNumber').value = state.userInfo.phone || '';
+                document.getElementById('emailAddress').value = state.userInfo.email || '';
+                document.getElementById('streetAddress').value = state.userInfo.street || '';
+                document.getElementById('city').value = state.userInfo.city || '';
+                document.getElementById('state').value = state.userInfo.state || 'VIC';
+                document.getElementById('postalCode').value = state.userInfo.postalCode || '';
+            }
+        } catch (e) {}
+    }
+}
+
+function showToast(message, type = 'info') {
+    const container = document.getElementById('toastContainer');
+    if (!container) return;
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span>${message}</span>
+    `;
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(100%)';
+        setTimeout(() => toast.remove(), 300);
+    }, 4000);
+}
+
+function escapeHtml(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+    </script>
+</body>
+</html>
